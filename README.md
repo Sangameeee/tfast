@@ -1,7 +1,10 @@
 # TOEFL Study Hub
 
-A free, offline-friendly study site for the **updated TOEFL iBT (2026 format, 1–6 bands)**.
-Plain HTML, CSS and JavaScript: no build step, no accounts, no tracking.
+A free study site for the **updated TOEFL iBT (2026 format, 1–6 bands)**.
+
+**🌐 Live site: <https://sangameeee.github.io/tfast/>** · Grammar page: <https://sangameeee.github.io/tfast/grammar.html>
+
+Plain HTML, CSS and JavaScript: no build step, no accounts. Visits are counted anonymously with GoatCounter.
 
 ## What's inside
 
@@ -19,11 +22,11 @@ The speaking recorder uses your microphone; recordings never leave your device.
 
 ## Use it online
 
-Once GitHub Pages is on (see below), the site is at
-`https://<your-username>.github.io/<repo-name>/`.
+Open <https://sangameeee.github.io/tfast/>. It works on phones too.
 
-Tip: you can link straight to a tab, e.g. `index.html#reading/r-ctw` (Complete the Words)
-or `index.html#grammar/g-check`.
+You can link straight to a tab, e.g.
+[Complete the Words](https://sangameeee.github.io/tfast/#reading/r-ctw) or the
+[2-minute grammar check](https://sangameeee.github.io/tfast/#grammar/g-check).
 
 ## Run it on your computer
 
