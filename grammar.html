@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grammar Study · TOEFL Study Hub</title>
+<style>
+:root{
+  --bg:#F7F7F5; --surface:#ffffff; --fg:#1D1D1B; --muted:#55554F; --line:#E4E4E0;
+  --accent:#1F6B52; --accent-soft:#EEF6F2;
+  --wrong:#B23A2B; --wrong-bg:#FDF1EC; --right:#1F7A47; --right-bg:#EEF6F2;
+  --note:#FDF7E8; --note-fg:#5c4300;
+  --head:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+/* Layout: sticky chapter index on the left, one narrow reading column on the right; wrong/right sentence pairs are the main unit. */
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.7;margin:0;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;padding-block:32px 80px}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;padding-top:8px;max-height:100vh;overflow:auto}
+nav.toc p{font:600 12px/1 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+nav.toc a{display:block;padding:6px 10px;border-radius:6px;color:var(--muted);text-decoration:none;font-size:14px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--accent-soft);color:var(--accent);outline:none}
+main{min-width:0}
+h1,h2,h3{font-family:var(--head);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.02em}
+h2{font-size:26px;margin-top:64px;padding-top:8px;scroll-margin-top:16px}
+h2 .n{display:inline-block;min-width:34px;color:var(--accent)}
+h3{font-size:18px;margin:32px 0 8px}
+p{margin:10px 0;max-width:68ch}
+.lede{font-size:18px;color:var(--muted);max-width:60ch}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:16px 0;max-width:68ch}
+.rule b.t{display:block;font-family:var(--head);font-size:15px;margin-bottom:2px;color:var(--accent)}
+.rule p{margin:4px 0}
+.pair{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow:hidden}
+.pair p{margin:0;padding:10px 16px;max-width:none}
+.pair .bad{background:var(--wrong-bg);color:var(--fg)}
+.pair .good{background:var(--right-bg);color:var(--fg)}
+.pair .why{font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.tag{display:inline-block;font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;margin-right:10px;padding:4px 7px;border-radius:4px;vertical-align:1px}
+.bad .tag{color:var(--wrong);border:1px solid var(--wrong)}
+.good .tag{color:var(--right);border:1px solid var(--right)}
+.bad em{font-style:normal;color:var(--wrong);text-decoration:underline wavy;text-underline-offset:3px}
+.good em{font-style:normal;color:var(--right);font-weight:600}
+.note{background:var(--note);color:var(--note-fg);border-radius:10px;padding:12px 16px;margin:16px 0;max-width:68ch;font-size:15px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px/1.2 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.w{color:var(--wrong)} td.r{color:var(--right);font-weight:600}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px}
+.p-high{background:var(--wrong-bg);color:var(--wrong)} .p-mid{background:var(--note);color:var(--note-fg)} .p-low{background:var(--accent-soft);color:var(--accent)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0;max-width:68ch}
+.steps li{counter-increment:s;padding:6px 0 6px 40px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--bg);font:700 13px/26px var(--head);text-align:center}
+ul.plain{padding-left:20px;max-width:68ch} ul.plain li{margin:4px 0}
+.drill{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 18px 18px;margin:16px 0}
+.drill ol{padding-left:22px} .drill li{margin:12px 0}
+input.blank{width:4.2em;font:inherit;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);text-align:center}
+select.blank{font:inherit;padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.blank.right{border-color:var(--right);background:var(--right-bg)} .blank.wrong{border-color:var(--wrong);background:var(--wrong-bg)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button{font:600 14px var(--body);padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.score{font-weight:600;color:var(--muted)}
+details{margin-top:8px} summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
+details .ans{background:var(--right-bg);border-radius:8px;padding:8px 12px;margin-top:6px}
+textarea,.nb input[type=text]{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+textarea{min-height:56px;resize:vertical;margin-top:6px}
+.nb{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.nb label{font-size:13px;color:var(--muted);display:block}
+#nbList{list-style:none;padding:0;margin:14px 0}
+#nbList li{display:flex;gap:12px;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0}
+#nbList .w{color:var(--wrong);text-decoration:line-through} #nbList .r{color:var(--right);font-weight:600}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;max-width:68ch}
+.checks input{margin-top:6px;width:18px;height:18px;flex:none}
+@media (max-width:820px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-top:16px}
+  nav.toc{position:static;max-height:none;display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  nav.toc p{display:none} nav.toc a{white-space:nowrap;background:var(--surface);border:1px solid var(--line)}
+  .nb{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* top bar back to the Study Hub */
+.gtop{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));backdrop-filter:blur(6px)}
+.gtop .in{max-width:1080px;margin:0 auto;padding:8px 20px;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.gtop .home{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--fg);text-decoration:none;margin-right:8px}
+.gtop .home i{font-style:normal;width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:12px}
+.gtop nav{display:flex;gap:2px;flex-wrap:wrap;flex:1}
+.gtop nav a{padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;color:var(--fg);text-decoration:none;white-space:nowrap}
+.gtop nav a:hover{background:var(--bg)}
+.gtop nav a.on{background:var(--accent);color:#fff}
+.gtop .mode{display:flex;gap:6px;align-items:center}
+.gtop .mode button{padding:6px 12px;font-size:13px}
+nav.toc{top:64px;max-height:calc(100vh - 64px)}
+@media (max-width:820px){
+  .gtop .in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 12px}
+  .gtop .in::-webkit-scrollbar{display:none}
+  .gtop nav{flex-wrap:nowrap;flex:none}
+  .gtop .home span{display:none}
+  .gtop .mode button.pr{display:none}
+  nav.toc{position:sticky;top:50px;z-index:20;background:var(--bg);margin:0 -16px;padding:8px 16px}
+  body{font-size:16px}
+  .wrap{padding-top:8px}
+  input.blank{width:3.6em}
+}
+nav.toc a.on{background:var(--accent);color:#fff}
+body.one main > .chap{display:none}
+body.one main > .chap.show{display:block}
+.chapnav{display:none;justify-content:space-between;gap:10px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+body.one .chapnav{display:flex}
+body.one h2{margin-top:24px}
+body.one.notstart main > h1, body.one.notstart main > .lede{display:none}
+@media print{.gtop,nav.toc,.chapnav{display:none!important}.wrap{display:block}body.one main>.chap{display:block!important}}
+</style>
+</head>
+<body>
+<header class="gtop"><div class="in">
+  <a class="home" href="index.html#home" title="TOEFL Study Hub home"><i>iBT</i><span>Study Hub</span></a>
+  <nav aria-label="Study Hub sections">
+    <a href="index.html#home">Start</a>
+    <a href="index.html#reading">Reading</a>
+    <a href="index.html#listening">Listening</a>
+    <a href="index.html#writing">Writing</a>
+    <a href="index.html#speaking">Speaking</a>
+    <a href="index.html#grammar" class="on">Grammar</a>
+    <a href="index.html#adboost">★ Discussion</a>
+    <a href="index.html#repeatboost">★ Repeat</a>
+    <a href="index.html#mistakes">Mistakes</a>
+    <a href="index.html#cheatsheet">Cheat sheet</a>
+  </nav>
+  <div class="mode"><button class="ghost" id="modeBtn">Show all chapters</button><button class="ghost pr" onclick="window.print()">Print</button></div>
+</div></header>
+<div class="wrap">
+<nav class="toc" aria-label="Chapters">
+  <p>Chapters</p>
+  <a href="#how">Start here</a>
+  <a href="#map">1 · Your error map</a>
+  <a href="#articles">2 · a / an / the</a>
+  <a href="#plurals">3 · Plurals</a>
+  <a href="#agree">4 · Verb agreement</a>
+  <a href="#possessive">5 · Apostrophes</a>
+  <a href="#caps">6 · Capitals, spaces</a>
+  <a href="#sentences">7 · Sentences</a>
+  <a href="#words">8 · Word choice</a>
+  <a href="#spelling">9 · Spelling</a>
+  <a href="#templates">10 · Test templates</a>
+  <a href="#drills">11 · Drills</a>
+  <a href="#notebook">12 · Error notebook</a>
+  <a href="#checklist">13 · Final checklist</a>
+</nav>
+
+<main>
+<h1>Grammar Fix Notes</h1>
+<p class="lede">Built from nine real Academic Discussion practice answers. Every "Your sentence" below is a real line from one of them. The ideas were good; these notes target the small errors that cost points. The same errors are very common, so check your own writing for them.</p>
+
+<div class="chap" data-id="how">
+<h2 id="how">Start here</h2>
+<div class="note">Your errors are not random. Most of them come from about eight repeating patterns. Learn the patterns, not hundreds of rules.</div>
+<h3>How to study this page (25 minutes a day)</h3>
+<ol class="steps">
+  <li><b>Read one chapter</b> (about 8 minutes). Say each "Better" sentence out loud.</li>
+  <li><b>Do its drill</b> in chapter 11 (about 7 minutes). Do not look at answers until you have tried every blank.</li>
+  <li><b>Add every mistake you make to the error notebook</b> in chapter 12 (about 3 minutes).</li>
+  <li><b>Write one 120-word practice answer</b> and run the final checklist on it (about 10 minutes).</li>
+</ol>
+<p>Order of importance: chapters 2, 3, 7 first. Then 4, 6, 9. Then 5, 8.</p>
+
+</div>
+<div class="chap" data-id="map">
+<h2 id="map"><span class="n">1</span>Your error map</h2>
+<p>This table groups the mistakes from all nine answers.</p>
+<div class="tablewrap"><table>
+<tr><th>Error type</th><th>How often</th><th>Examples from your writing</th><th>Chapter</th></tr>
+<tr><td>Missing or wrong articles</td><td><span class="pill p-high">Every answer</span></td><td class="w">if employee has problem · area may lose · save environment</td><td>2</td></tr>
+<tr><td>Singular where plural is needed</td><td><span class="pill p-high">Every answer</span></td><td class="w">give student a chance · traffic problem · stressful shift</td><td>3</td></tr>
+<tr><td>Sentences with too many "which" and unfinished endings</td><td><span class="pill p-high">Most answers</span></td><td class="w">...which drove ... which drove small businesses out</td><td>7</td></tr>
+<tr><td>Typing slips and spelling</td><td><span class="pill p-high">Most answers</span></td><td class="w">probelm · toursits · transcation · shoudl</td><td>9</td></tr>
+<tr><td>Verb does not match subject</td><td><span class="pill p-mid">Often</span></td><td class="w">others who has experienced · benefit justify</td><td>4</td></tr>
+<tr><td>Capitals and spaces</td><td><span class="pill p-mid">Often</span></td><td class="w">Secondly,The · environment.Kelly · everest · Mentor</td><td>6</td></tr>
+<tr><td>Apostrophes</td><td><span class="pill p-mid">Sometimes</span></td><td class="w">companies secret · childrens</td><td>5</td></tr>
+<tr><td>Preposition and word choice</td><td><span class="pill p-low">Sometimes</span></td><td class="w">insight to · opposition of · in rise · less wage</td><td>8</td></tr>
+</table></div>
+
+<!-- ===== ARTICLES ===== -->
+</div>
+<div class="chap" data-id="articles">
+<h2 id="articles"><span class="n">2</span>a / an / the</h2>
+<p>This is your biggest point loss. You use articles correctly in many places, so you know the system. The mistakes appear when you write fast. Six rules cover almost everything you need.</p>
+
+<div class="rule"><b class="t">Rule 1 · A singular countable noun always needs a word in front</b>
+<p>You cannot write <i>employee</i>, <i>problem</i> or <i>question</i> alone. Put <b>a / an / the / his / this / each</b> before it, or make it plural.</p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>If <em>employee has problem</em> understanding the issue, he could ask the mentor.</p>
+ <p class="good"><span class="tag">Better</span>If <em>an employee has a problem</em> understanding the issue, he could ask the mentor.</p>
+ <p class="why">Or use the plural: "If employees have problems understanding the issue..."</p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>Employee could ask <em>question</em> related to the project.</p>
+ <p class="good"><span class="tag">Better</span><em>An employee</em> could ask <em>a question</em> about the project.</p><p class="why">Two singular nouns, two missing articles.</p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>A person who has <em>hard time</em> paying rent...</p>
+ <p class="good"><span class="tag">Better</span>A person who has <em>a hard time</em> paying rent...</p><p class="why">Fixed expression: <i>have a hard time</i>.</p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>Huge number of people in natural sites would lead to pollution. / With huge crowd, <em>area</em> may lose the qualities.</p>
+ <p class="good"><span class="tag">Better</span><em>A huge number</em> of people... / With <em>a huge crowd</em>, <em>the area</em> may lose its qualities.</p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span><em>Mentor</em> would be able to teach them practically.</p>
+ <p class="good"><span class="tag">Better</span><em>A mentor</em> can teach them with real examples.</p></div>
+
+<div class="rule"><b class="t">Rule 2 · First mention is "a / an". Second mention is "the"</b>
+<p>When the reader already knows which one, use <b>the</b>.</p>
+<p><i>An employee has a problem. <b>The</b> employee asks <b>the</b> mentor for help. <b>The</b> problem is solved.</i></p></div>
+
+<div class="rule"><b class="t">Rule 3 · No article for general plurals and general ideas</b>
+<p>Plural nouns in general: <i>Employees need training. Students want feedback.</i></p>
+<p>Uncountable or abstract ideas in general: <i>information, advice, loyalty, productivity, traffic, pollution, turnover, trade, knowledge.</i></p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>...which reduces <em>the employee turnover</em>. / ...would increase <em>the loyality</em> to the company.</p>
+ <p class="good"><span class="tag">Better</span>...which reduces <em>employee turnover</em>. / ...would increase <em>loyalty</em> to the company.</p>
+ <p class="why">You are talking about turnover and loyalty in general, so no "the". Use "the" only when you point to something specific: "the loyalty of these workers".</p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>...is <em>a economic development</em> / ...for <em>a economic development</em>.</p>
+ <p class="good"><span class="tag">Better</span>...for <em>economic development</em>.</p>
+ <p class="why">"Economic development" is a general idea, so no article. If you ever need one, it is <i>an</i> economic (the next word starts with a vowel sound).</p></div>
+
+<div class="rule"><b class="t">Rule 4 · Some nouns almost always take "the"</b>
+<p>There is only one of them, so the reader knows which: <b>the environment, the government, the internet, the economy, the future, the public.</b></p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>...government would be able to <em>save environment</em> while saving cost of building highways.</p>
+ <p class="good"><span class="tag">Better</span>...<em>the government</em> would be able to <em>protect the environment</em> and save <em>the cost</em> of building highways.</p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>...sell his organic products <em>in city</em>.</p>
+ <p class="good"><span class="tag">Better</span>...sell his organic products <em>in the city</em>.</p></div>
+
+<div class="rule"><b class="t">Rule 5 · "a" or "an" depends on the sound, not the letter</b>
+<p><b>an</b> employee, <b>an</b> hour, <b>an</b> economic issue, <b>an</b> MIT lecture (em-eye-tee).</p>
+<p><b>a</b> university (starts with "yoo"), <b>a</b> one-day trip, <b>a</b> European city.</p></div>
+
+<div class="rule"><b class="t">Rule 6 · Fixed phrases with no article</b>
+<p>go <b>to work</b>, <b>at work</b>, <b>at home</b>, <b>in class</b>, <b>by bus</b>, <b>by car</b>, <b>in debt</b>, <b>for example</b>, <b>in conclusion</b>.</p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>...one person taking <em>four wheeler</em> to a job alone...</p>
+ <p class="good"><span class="tag">Better</span>...one person <em>driving a car</em> to work alone...</p></div>
+
+<div class="note"><b>Two-minute article check.</b> Read your answer and circle each noun. For every noun ask: <i>Is it singular and countable?</i> If yes, it needs a/an/the/his/this. If it is plural or an idea in general, it needs nothing.</div>
+
+<!-- ===== PLURALS ===== -->
+</div>
+<div class="chap" data-id="plurals">
+<h2 id="plurals"><span class="n">3</span>Plurals and uncountable nouns</h2>
+<p>You often write one student, one problem or one shift where you mean many. Ask yourself after each noun: <i>how many?</i></p>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>...give <em>student</em> a chance to review.</p>
+ <p class="good"><span class="tag">Better</span>...give <em>students</em> a chance to review.</p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>...causes <em>traffic problem</em> as everyone with a car would be driving.</p>
+ <p class="good"><span class="tag">Better</span>...causes <em>traffic problems</em> because everyone with a car would be driving.</p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>...compressed into stressful <em>shift</em>. / Kelly's point that <em>student</em> would miss lectures.</p>
+ <p class="good"><span class="tag">Better</span>...compressed into stressful <em>shifts</em>. / ...that <em>students</em> would miss lectures.</p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>...<em>customer</em> would not be able to buy basic goods. / <em>childrens</em> and old people...</p>
+ <p class="good"><span class="tag">Better</span>...<em>customers</em> would not be able to buy basic goods. / <em>children</em> and old people...</p>
+ <p class="why">"Children" is already plural. Never add -s.</p></div>
+
+<h3>Irregular plurals you need</h3>
+<div class="tablewrap"><table>
+<tr><th>Singular</th><th>Plural</th><th>Note</th></tr>
+<tr><td>child</td><td class="r">children</td><td>not "childrens"</td></tr>
+<tr><td>person</td><td class="r">people</td><td>not "peoples" or "persons" in normal writing</td></tr>
+<tr><td>man / woman</td><td class="r">men / women</td><td></td></tr>
+<tr><td>company</td><td class="r">companies</td><td>consonant + y becomes -ies. Same: opportunity → opportunities, university → universities</td></tr>
+</table></div>
+
+<h3>Uncountable nouns: no "a", no plural -s</h3>
+<p>These cannot be counted one by one: <b>information, advice, knowledge, money, traffic, pollution, equipment, feedback, research, progress, loyalty.</b></p>
+<div class="pair">
+ <p class="bad"><span class="tag">Wrong</span>an information · many informations · advices</p>
+ <p class="good"><span class="tag">Right</span>some information · a lot of information · a piece of advice · good advice</p></div>
+<p>Ways to count them: <i>a piece of information, a lot of traffic, much pollution, less money.</i></p>
+
+<!-- ===== AGREEMENT ===== -->
+</div>
+<div class="chap" data-id="agree">
+<h2 id="agree"><span class="n">4</span>Verb agreement</h2>
+<div class="rule"><b class="t">One rule</b><p>Singular subject takes <b>-s</b> verb (<i>an employee asks, the mentor has</i>). Plural subject takes the base verb (<i>employees ask, mentors have</i>).</p>
+<p>After <b>who / which / that</b>, the verb matches the noun just before it.</p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>...opinions from others <em>who has</em> experienced a similar situation...</p>
+ <p class="good"><span class="tag">Better</span>...opinions from <em>others who have</em> experienced a similar situation...</p>
+ <p class="why">"Others" is plural, so "have".</p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>I agree with Daniel that <em>benefit justify</em> the cost.</p>
+ <p class="good"><span class="tag">Better</span>I agree with Daniel that <em>the benefits justify</em> the cost.</p>
+ <p class="why">Or: "the benefit justifies the cost". Choose singular or plural and keep the verb the same.</p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>...<em>payment gateways server</em> could be damaged...</p>
+ <p class="good"><span class="tag">Better</span>...<em>a payment server</em> could fail...</p>
+ <p class="why">Noun + noun: only the last noun is plural (payment servers). The first noun stays singular.</p></div>
+<div class="tablewrap"><table>
+<tr><th>Subject</th><th>Verb form</th><th>Example</th></tr>
+<tr><td>an employee / he / she / it</td><td class="r">has, asks, needs</td><td>An employee has a question.</td></tr>
+<tr><td>employees / they / people</td><td class="r">have, ask, need</td><td>People have different habits.</td></tr>
+<tr><td>each / every / one of</td><td class="r">singular</td><td>Each worker has a role.</td></tr>
+<tr><td>information, traffic, advice</td><td class="r">singular</td><td>Traffic is a problem.</td></tr>
+</table></div>
+
+<!-- ===== POSSESSIVE ===== -->
+</div>
+<div class="chap" data-id="possessive">
+<h2 id="possessive"><span class="n">5</span>Apostrophes</h2>
+<div class="rule"><b class="t">Two forms</b>
+<p><b>company's</b> = belongs to one company. <b>companies'</b> = belongs to many companies. <b>companies</b> = just plural, no ownership.</p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>...related to <em>companies specific project</em>... the <em>companies secret</em> cannot be asked...</p>
+ <p class="good"><span class="tag">Better</span>...related to <em>the company's specific projects</em>... the <em>company's secrets</em> cannot be shared in a formal class.</p>
+ <p class="why">One company owns the project, so "company's". Also use "the" before it.</p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>improve overall quality of life of <em>employee</em></p>
+ <p class="good"><span class="tag">Better</span>improve <em>employees'</em> quality of life</p></div>
+<p>Irregular plural owners take 's: <i>children's books, people's opinions.</i></p>
+
+<!-- ===== CAPS ===== -->
+</div>
+<div class="chap" data-id="caps">
+<h2 id="caps"><span class="n">6</span>Capital letters and spacing</h2>
+<div class="rule"><b class="t">Capitals only for the start of a sentence and for names</b>
+<p>Names: Mount Everest, Barcelona, MIT, YouTube, Sam, Kelly. Not for ordinary words in the middle of a sentence.</p></div>
+<div class="tablewrap"><table>
+<tr><th>Your version</th><th>Fix</th></tr>
+<tr><td class="w">Mentoring is more effective ... Mentor would be able</td><td class="r">mentoring · a mentor (small letter in the middle of a sentence)</td></tr>
+<tr><td class="w">Mount everest · in barcelona · uploaded to youtube</td><td class="r">Mount Everest · in Barcelona · uploaded to YouTube</td></tr>
+<tr><td class="w">Firstly, The increase</td><td class="r">Firstly, the increase</td></tr>
+<tr><td class="w">Secondly,The opposition</td><td class="r">Secondly, the opposition (space after the comma)</td></tr>
+<tr><td class="w">environment.Kelly makes</td><td class="r">environment. Kelly makes (space after the full stop)</td></tr>
+</table></div>
+<h3>Hyphens in compound adjectives</h3>
+<p>When two words together describe the noun that follows, join them with a hyphen.</p>
+<div class="tablewrap"><table>
+<tr><th>Your version</th><th>Fix</th></tr>
+<tr><td class="w">second hand goods</td><td class="r">second-hand goods</td></tr>
+<tr><td class="w">fast paced live classes</td><td class="r">fast-paced live classes</td></tr>
+<tr><td class="w">four day workweek</td><td class="r">four-day workweek</td></tr>
+<tr><td class="w">real world problems</td><td class="r">real-world problems</td></tr>
+</table></div>
+<h3>Commas after opening words</h3>
+<p>Put a comma after: <b>Firstly, Moreover, Additionally, For example, Therefore, However, In conclusion,</b>.</p>
+
+<!-- ===== SENTENCES ===== -->
+</div>
+<div class="chap" data-id="sentences">
+<h2 id="sentences"><span class="n">7</span>Building clear sentences</h2>
+<p>You said your mind blanks and you make complex wording. The fix is a small set of safe sentence shapes. Use them in every answer.</p>
+
+<h3>7.1 One sentence, one idea</h3>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>Group thinking would also increase the morale of the employees as they feel represented which would lead to future decisions being more involved and better.</p>
+ <p class="good"><span class="tag">Better</span>When employees feel represented, their morale improves. This makes them more involved in future decisions.</p>
+ <p class="why">The original has three ideas: feeling represented, morale, better future decisions. Split them.</p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>Moreover, employee could ask question related to companies specific project to mentor which could not be asked in formal training.</p>
+ <p class="good"><span class="tag">Better</span>An employee can ask a mentor about the company's own projects. A formal class cannot answer these questions.</p></div>
+
+<h3>7.2 The "which" chain</h3>
+<div class="rule"><b class="t">Rule: at most one "which" in a sentence</b>
+<p>When you want to add a result, end the sentence and start a new one with <b>This</b> + verb: <i>This means... This makes... As a result, ...</i></p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>Barcelona had too many visitors <em>which</em> small businesses could not handle and large corporations took over. <em>Which</em> drove real estate value higher than people could afford <em>which</em> drove small businesses and locals out of the place.</p>
+ <p class="good"><span class="tag">Better</span>Barcelona had too many visitors, and large corporations took over many shops. As a result, property prices rose. Many small businesses and local residents could not afford to stay.</p></div>
+
+<h3>7.3 "While" and "Although": do not add "but"</h3>
+<div class="rule"><b class="t">Rule</b>
+<p><b>While / Although + idea A, + idea B.</b> The two words already show contrast. If you also write "but", the sentence breaks.</p></div>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span><em>While</em> second classmate makes a valid point that individual nuanced problem is best known by self, <em>but</em> I disagree...</p>
+ <p class="good"><span class="tag">Better (version A)</span><em>Although</em> Kelly makes a valid point that people know their own situation best, I do not think this leads to better decisions.</p>
+ <p class="good"><span class="tag">Better (version B)</span>Kelly makes a valid point that people know their own situation best, <em>but</em> I do not think this leads to better decisions.</p>
+ <p class="why">Use A or B. Never both words. Also: use the classmate's name, not "second classmate".</p></div>
+<p>Another trap: the part after "While..." must be followed by <b>your own view</b>, because that is the contrast. "While Kelly makes a good point about X, <i>I think</i> Y" works. "While Kelly makes a good point about X, customers can expect Y" does not show whose opinion Y is.</p>
+
+<h3>7.4 Finish the sentence</h3>
+<p>A sentence needs a subject and a main verb that finishes the thought. A "when" or "which" part cannot be the whole sentence.</p>
+<div class="pair">
+ <p class="bad"><span class="tag">Your sentence</span>Kelly makes a valid point it makes shopping quicker but <em>when people do not have internet access everywhere which would make digital payment tedious</em> as customer may need to buy extra data plan.</p>
+ <p class="good"><span class="tag">Better</span>Kelly makes a valid point that digital payment is quicker. However, people without good internet access may need to buy extra data just to pay for small things.</p>
+ <p class="why">The original has no clear main clause after "when". The fix: one sentence for Kelly's point, one for your answer to it.</p></div>
+
+<h3>7.5 Six sentence shapes that always work</h3>
+<div class="tablewrap"><table>
+<tr><th>Shape</th><th>Example</th></tr>
+<tr><td><b>1.</b> Subject + verb + object</td><td>Mentors answer questions about real projects.</td></tr>
+<tr><td><b>2.</b> ... because ...</td><td>Free buses help poor families because they reduce travel costs.</td></tr>
+<tr><td><b>3.</b> Although A, B.</td><td>Although Kelly is right about income, I think values matter more.</td></tr>
+<tr><td><b>4.</b> Sentence. This + verb ...</td><td>Cash works without internet. This makes it a reliable backup.</td></tr>
+<tr><td><b>5.</b> If + present, ... will ...</td><td>If more people use buses, fewer cars will be on the road.</td></tr>
+<tr><td><b>6.</b> Name + says/points out + that + idea</td><td>Sam points out that recordings help students review.</td></tr>
+</table></div>
+<p>If a sentence is longer than about 25 words, split it at the first place where you could end an idea.</p>
+
+<h3>7.6 Linking words</h3>
+<div class="tablewrap"><table>
+<tr><th>Job</th><th>Use</th></tr>
+<tr><td>Add an idea</td><td>Also, Moreover, In addition,</td></tr>
+<tr><td>Contrast</td><td>However, Although, On the other hand,</td></tr>
+<tr><td>Result</td><td>As a result, Therefore, This means,</td></tr>
+<tr><td>Example</td><td>For example, For instance, Imagine a...</td></tr>
+<tr><td>Agree with a classmate</td><td>Sam is right that..., I agree with Kelly that...</td></tr>
+<tr><td>Finish</td><td>Therefore, I believe... (one short sentence, no new idea)</td></tr>
+</table></div>
+
+<!-- ===== WORDS ===== -->
+</div>
+<div class="chap" data-id="words">
+<h2 id="words"><span class="n">8</span>Word choice and prepositions</h2>
+<p>These are phrases that sound slightly wrong to a reader. Memorise the right versions as units.</p>
+<div class="tablewrap"><table>
+<tr><th>Your version</th><th>Better</th></tr>
+<tr><td class="w">provide more insight <b>to</b> the problem</td><td class="r">provide more insight <b>into</b> the problem</td></tr>
+<tr><td class="w">the opposition <b>of</b> consumerism</td><td class="r">opposition <b>to</b> consumerism</td></tr>
+<tr><td class="w">which is <b>in rise</b></td><td class="r">which is <b>on the rise</b> / which is growing</td></tr>
+<tr><td class="w"><b>less wage</b></td><td class="r"><b>low wages</b> / <b>lower wages</b></td></tr>
+<tr><td class="w">overly reliant on digital <b>method</b></td><td class="r">too reliant on digital <b>payments</b></td></tr>
+<tr><td class="w">even <b>in</b> holidays</td><td class="r">even <b>on</b> holidays</td></tr>
+<tr><td class="w">As observed currently <b>most of the people</b> are dissatisfied</td><td class="r"><b>Most people</b> are unhappy with their jobs. (general: most + noun, no "of the")</td></tr>
+<tr><td class="w">saving cost of building highways</td><td class="r">saving <b>the</b> cost of building highways / saving money on highways</td></tr>
+<tr><td class="w">the important factor</td><td class="r"><b>the most</b> important factor / <b>an</b> important factor</td></tr>
+<tr><td class="w">employee who <b>can not</b> fulfil</td><td class="r">one who <b>cannot</b> / an employee who <b>cannot</b> pay</td></tr>
+<tr><td class="w">to get understanding of the subject</td><td class="r">to understand the subject</td></tr>
+<tr><td class="w">have hard time capturing the content</td><td class="r">have <b>a</b> hard time <b>following</b> the lecture</td></tr>
+<tr><td class="w">individual nuanced problem is best known by self</td><td class="r">people know their own situation best</td></tr>
+<tr><td class="w">Sam also pointed this out (about your own idea)</td><td class="r">Do not say a classmate said your point. Present it as yours: "I would add that..."</td></tr>
+</table></div>
+<div class="note">Rule of thumb: when you cannot find the exact fancy word, write the plain version. "A group can see more problems" scores better than "increase the decision making scope".</div>
+
+<!-- ===== SPELLING ===== -->
+</div>
+<div class="chap" data-id="spelling">
+<h2 id="spelling"><span class="n">9</span>Spelling</h2>
+<p>Most of your spelling mistakes are not knowledge gaps. You spelled these words correctly in other answers. They are typing slips, mainly <b>swapped or missing letters</b>. Reading backwards (last word first) is the best fix, because your brain stops guessing the meaning and sees each word.</p>
+<div class="tablewrap"><table>
+<tr><th>You typed</th><th>Correct</th><th>Memory hook</th></tr>
+<tr><td class="w">secong</td><td class="r">second</td><td>second = sec + ond</td></tr>
+<tr><td class="w">probelm</td><td class="r">problem</td><td>pro + blem</td></tr>
+<tr><td class="w">toursits</td><td class="r">tourists</td><td>tour + ist + s</td></tr>
+<tr><td class="w">continous</td><td class="r">continuous</td><td>contin + u + ous</td></tr>
+<tr><td class="w">transcation</td><td class="r">transaction</td><td>trans + action</td></tr>
+<tr><td class="w">Morover</td><td class="r">Moreover</td><td>more + over</td></tr>
+<tr><td class="w">postive</td><td class="r">positive</td><td>posit + ive</td></tr>
+<tr><td class="w">minimul</td><td class="r">minimal</td><td>minim + al</td></tr>
+<tr><td class="w">transpooration</td><td class="r">transportation</td><td>trans + port + ation</td></tr>
+<tr><td class="w">shoudl</td><td class="r">should</td><td>sh + ould (would, could, should)</td></tr>
+<tr><td class="w">hidded</td><td class="r">hidden</td><td>hide, hid, hidden</td></tr>
+<tr><td class="w">challanges</td><td class="r">challenges</td><td>challenge + s</td></tr>
+<tr><td class="w">opportunites</td><td class="r">opportunities</td><td>opportunity: y becomes ies</td></tr>
+<tr><td class="w">loyality</td><td class="r">loyalty</td><td>loyal + ty</td></tr>
+<tr><td class="w">infomation</td><td class="r">information</td><td>in + form + ation</td></tr>
+</table></div>
+
+<!-- ===== TEMPLATES ===== -->
+</div>
+<div class="chap" data-id="templates">
+<h2 id="templates"><span class="n">10</span>Template for the discussion task</h2>
+<p>Use this when your mind goes blank. Every line is a safe sentence shape from chapter 7.</p>
+<div class="rule"><b class="t">Paragraph 1 · opinion and a link to a classmate (2 sentences)</b>
+<p><i>I think [your position]. [Name] says that [their idea], and I agree. / I would add that [your new idea].</i></p></div>
+<div class="rule"><b class="t">Paragraph 2 · your idea with one specific example (3-4 sentences)</b>
+<p><i>For example, [a specific person] [does something]. This means [result]. As a result, [consequence].</i></p></div>
+<div class="rule"><b class="t">Paragraph 3 · the other classmate and a one-line ending (3 sentences)</b>
+<p><i>[Name] is right that [their point]. However, [your response in one sentence]. Therefore, I believe [your position].</i></p></div>
+<p>Aim for 120-160 words. Longer answers give you more chances for errors and do not raise the score.</p>
+<h3>Finding a new idea</h3>
+<ul class="plain">
+<li><b>Who else is affected?</b> Parents, students, small business owners, people with disabilities.</li>
+<li><b>What happens next?</b> Take a classmate's point and add the result.</li>
+<li><b>How can the problem be solved?</b> Take a classmate's worry and offer a fix.</li>
+</ul>
+
+<!-- ===== DRILLS ===== -->
+</div>
+<div class="chap" data-id="drills">
+<h2 id="drills"><span class="n">11</span>Drills</h2>
+<p>Type in the blanks, then press Check. In the article drill, type <b>–</b> (or 0) when no article is needed.</p>
+
+<h3>Drill A · Articles</h3>
+<div class="drill" id="dA">
+<ol>
+<li>If <input class="blank" data-a="an" aria-label="A1a"> employee has <input class="blank" data-a="a" aria-label="A1b"> problem, he can ask his mentor.</li>
+<li>Free buses would help <input class="blank" data-a="the" aria-label="A2"> environment.</li>
+<li><input class="blank" data-a="0" aria-label="A3"> children and old people may not have smartphones.</li>
+<li>She bought <input class="blank" data-a="a" aria-label="A4a"> used jacket online. <input class="blank" data-a="the" aria-label="A4b"> jacket was very cheap.</li>
+<li>He studies at <input class="blank" data-a="a" aria-label="A5"> university.</li>
+<li>It takes <input class="blank" data-a="an" aria-label="A6"> hour to reach the village by bus.</li>
+<li><input class="blank" data-a="the" aria-label="A7"> information in this report is private.</li>
+<li>Good public services support <input class="blank" data-a="0" aria-label="A8"> economic development.</li>
+<li>He had <input class="blank" data-a="an" aria-label="A9a"> idea. <input class="blank" data-a="the" aria-label="A9b"> idea was simple.</li>
+<li><input class="blank" data-a="a" aria-label="A10a"> high salary can reduce <input class="blank" data-a="0" aria-label="A10b"> stress about money.</li>
+</ol>
+<div class="row"><button class="check">Check</button><button class="ghost reveal">Show answers</button><span class="score" aria-live="polite"></span></div>
+</div>
+
+<h3>Drill B · Plural, agreement, apostrophe</h3>
+<div class="drill" id="dB">
+<ol>
+<li>Students who <select class="blank" data-a="have" aria-label="B1"><option value="">choose</option><option>has</option><option>have</option></select> hearing problems may need recordings.</li>
+<li>Each employee <select class="blank" data-a="has" aria-label="B2"><option value="">choose</option><option>have</option><option>has</option></select> a different role.</li>
+<li>Many <select class="blank" data-a="people" aria-label="B3"><option value="">choose</option><option>person</option><option>people</option><option>peoples</option></select> cannot afford a car.</li>
+<li>I think the <select class="blank" data-a="benefits" aria-label="B4"><option value="">choose</option><option>benefit</option><option>benefits</option></select> of free transport justify the cost.</li>
+<li>A mentor can answer questions about the <select class="blank" data-a="company's" aria-label="B5"><option value="">choose</option><option>company</option><option>company's</option><option>companies</option></select> projects.</li>
+<li>Heavy traffic <select class="blank" data-a="is" aria-label="B6"><option value="">choose</option><option>is</option><option>are</option></select> a problem in big cities.</li>
+<li>A mentor gives good <select class="blank" data-a="advice" aria-label="B7"><option value="">choose</option><option>advice</option><option>advices</option><option>an advice</option></select>.</li>
+<li>Two of my <select class="blank" data-a="classmates" aria-label="B8"><option value="">choose</option><option>classmate</option><option>classmates</option></select> joined the program.</li>
+<li>There <select class="blank" data-a="are" aria-label="B9"><option value="">choose</option><option>is</option><option>are</option></select> many reasons to record lectures.</li>
+</ol>
+<div class="row"><button class="check">Check</button><button class="ghost reveal">Show answers</button><span class="score" aria-live="polite"></span></div>
+</div>
+
+<h3>Drill C · Spelling</h3>
+<p>Type the correct spelling of each word you misspelled.</p>
+<div class="drill" id="dC">
+<ol>
+<li><s>probelm</s> → <input class="blank" style="width:9em" data-a="problem" aria-label="C1"></li>
+<li><s>toursits</s> → <input class="blank" style="width:9em" data-a="tourists" aria-label="C2"></li>
+<li><s>continous</s> → <input class="blank" style="width:9em" data-a="continuous" aria-label="C3"></li>
+<li><s>transcation</s> → <input class="blank" style="width:9em" data-a="transaction" aria-label="C4"></li>
+<li><s>Morover</s> → <input class="blank" style="width:9em" data-a="moreover" aria-label="C5"></li>
+<li><s>postive</s> → <input class="blank" style="width:9em" data-a="positive" aria-label="C6"></li>
+<li><s>minimul</s> → <input class="blank" style="width:9em" data-a="minimal" aria-label="C7"></li>
+<li><s>transpooration</s> → <input class="blank" style="width:9em" data-a="transportation" aria-label="C8"></li>
+<li><s>challanges</s> → <input class="blank" style="width:9em" data-a="challenges" aria-label="C9"></li>
+<li><s>opportunites</s> → <input class="blank" style="width:9em" data-a="opportunities" aria-label="C10"></li>
+<li><s>loyality</s> → <input class="blank" style="width:9em" data-a="loyalty" aria-label="C11"></li>
+<li><s>infomation</s> → <input class="blank" style="width:9em" data-a="information" aria-label="C12"></li>
+</ol>
+<div class="row"><button class="check">Check</button><button class="ghost reveal">Show answers</button><span class="score" aria-live="polite"></span></div>
+</div>
+
+<h3>Drill D · Rewrite your own sentences</h3>
+<p>Rewrite each sentence from your answers in your own words. Use short sentences, fix articles and plurals, and keep at most one "which". Then open the model answer to compare. Many correct versions exist.</p>
+<div class="drill" id="dD">
+<ol>
+<li>A person who has hard time paying his rent would not buy a new car to go into debt.
+  <textarea aria-label="Rewrite 1"></textarea>
+  <details><summary>Model answer</summary><div class="ans">A person who has a hard time paying rent will not buy a new car and go into debt.</div></details></li>
+<li>The business person who makes decision may not know about probelm engineers are facing.
+  <textarea aria-label="Rewrite 2"></textarea>
+  <details><summary>Model answer</summary><div class="ans">A business person who makes decisions alone may not know about the problems that engineers face.</div></details></li>
+<li>Moreover, employee could ask question related to companies specific project to mentor which could not be asked in formal training.
+  <textarea aria-label="Rewrite 3"></textarea>
+  <details><summary>Model answer</summary><div class="ans">An employee can ask a mentor questions about the company's own projects. A formal class cannot answer these questions.</div></details></li>
+<li>Kelly makes a valid point it makes shopping quicker but when people do not have internet access everywhere which would make digital payment tedious as customer may need to buy extra data plan just to buy small things.
+  <textarea aria-label="Rewrite 4"></textarea>
+  <details><summary>Model answer</summary><div class="ans">Kelly makes a valid point that digital payment is quicker. However, people without good internet access may need to buy extra data just to pay for small things.</div></details></li>
+<li>Which drove real estate value higher than people in barcelona could afford which drove small businesses and locals out of the place.
+  <textarea aria-label="Rewrite 5"></textarea>
+  <details><summary>Model answer</summary><div class="ans">As a result, property prices in Barcelona rose too high for many people. Small businesses and local residents could not afford to stay.</div></details></li>
+<li>With the increase in public transportation, government would be able to save environment while saving cost of building wide highways to support huge traffic.
+  <textarea aria-label="Rewrite 6"></textarea>
+  <details><summary>Model answer</summary><div class="ans">If more people use public transportation, the government can protect the environment and save money on building wide highways.</div></details></li>
+<li>Kelly makes a valid point about job satisfaction but I believe most people after certain age tend to value family and their personal life more than career challanges so they will look for proper benefits instead of challange.
+  <textarea aria-label="Rewrite 7"></textarea>
+  <details><summary>Model answer</summary><div class="ans">Kelly makes a valid point about job satisfaction, but I believe most people value family and personal life more than career challenges after a certain age. For this reason, they look for good benefits instead.</div></details></li>
+<li>While second classmate makes a valid point that individual nuanced problem is best known by self, but I disagree that would lead to better decisions.
+  <textarea aria-label="Rewrite 8"></textarea>
+  <details><summary>Model answer</summary><div class="ans">Kelly makes a valid point that people know their own situation best. However, I do not think this leads to better decisions.</div></details></li>
+<li>Group thinking would also increase the morale of the employees as they feel represented which would lead to future decisions being more involved and better.
+  <textarea aria-label="Rewrite 9"></textarea>
+  <details><summary>Model answer</summary><div class="ans">When employees feel represented, their morale improves. This makes them more involved in future decisions.</div></details></li>
+</ol>
+</div>
+
+<!-- ===== NOTEBOOK ===== -->
+</div>
+<div class="chap" data-id="notebook">
+<h2 id="notebook"><span class="n">12</span>Your error notebook</h2>
+<p>Write each new mistake here after every practice answer. Review the list before you write. Your list will stay short because your errors repeat. It is saved in this browser only.</p>
+<div class="nb">
+  <div><label for="nbWrong">What I wrote</label><input type="text" id="nbWrong" autocomplete="off"></div>
+  <div><label for="nbRight">Correct version</label><input type="text" id="nbRight" autocomplete="off"></div>
+  <button id="nbAdd">Add</button>
+</div>
+<ul id="nbList"></ul>
+<p id="nbEmpty" class="score">No entries yet.</p>
+
+<!-- ===== CHECKLIST ===== -->
+</div>
+<div class="chap" data-id="checklist">
+<h2 id="checklist"><span class="n">13</span>Final two-minute checklist</h2>
+<p>Run this on every answer before you submit. Tick the boxes as you practise.</p>
+<div class="checks">
+  <label><input type="checkbox" data-k="c1"> <span><b>Read backwards.</b> Start at the last sentence and read each sentence by itself. Catch typos.</span></label>
+  <label><input type="checkbox" data-k="c2"> <span><b>Articles.</b> Every singular countable noun has a/an/the/his/this, or is plural.</span></label>
+  <label><input type="checkbox" data-k="c3"> <span><b>Plurals.</b> After "many", "most", "students", "problems", "customers": is there an -s?</span></label>
+  <label><input type="checkbox" data-k="c4"> <span><b>"Which" count.</b> No more than one per sentence. Split long sentences.</span></label>
+  <label><input type="checkbox" data-k="c5"> <span><b>While / Although + but.</b> Never together.</span></label>
+  <label><input type="checkbox" data-k="c6"> <span><b>Capitals and spaces.</b> Names have capitals. Space after every comma and full stop.</span></label>
+  <label><input type="checkbox" data-k="c7"> <span><b>Ending.</b> One short sentence that repeats my position. No new idea.</span></label>
+  <label><input type="checkbox" data-k="c8"> <span><b>Classmates.</b> I used both names and answered each point.</span></label>
+</div>
+<p><button class="ghost" id="ckReset">Clear ticks</button></p>
+</div>
+<div class="chapnav"><button class="ghost" id="prevCh">← Previous chapter</button><button id="nextCh">Next chapter →</button></div>
+</main>
+</div>
+
+<script>
+(function(){
+  function norm(v){v=(v||'').trim().toLowerCase();if(['-','–','—','x','0','none','no'].indexOf(v)>-1)v='0';return v}
+  document.querySelectorAll('.drill').forEach(function(d){
+    var check=d.querySelector('.check'),rev=d.querySelector('.reveal'),out=d.querySelector('.score');
+    if(check)check.addEventListener('click',function(){
+      var ok=0,total=0;
+      d.querySelectorAll('[data-a]').forEach(function(el){
+        total++;
+        var good=norm(el.value)===el.getAttribute('data-a').toLowerCase();
+        el.classList.toggle('right',good);el.classList.toggle('wrong',!good);
+        if(good)ok++;
+      });
+      out.textContent=ok+' of '+total+' correct';
+    });
+    if(rev)rev.addEventListener('click',function(){
+      d.querySelectorAll('[data-a]').forEach(function(el){
+        var a=el.getAttribute('data-a');el.value=(a==='0'?'–':a);
+        el.classList.remove('wrong');el.classList.add('right');
+      });
+      out.textContent='Answers shown';
+    });
+  });
+
+  var KEY='grammar-fix-notebook',CK='grammar-fix-checks';
+  function load(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+  function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  var items=load(KEY)||[];
+  var list=document.getElementById('nbList'),empty=document.getElementById('nbEmpty');
+  function render(){
+    list.innerHTML='';
+    items.forEach(function(it,i){
+      var li=document.createElement('li');
+      var s=document.createElement('span');
+      var w=document.createElement('span');w.className='w';w.textContent=it.w;
+      var r=document.createElement('span');r.className='r';r.textContent=it.r;
+      s.appendChild(w);s.appendChild(document.createTextNode('  →  '));s.appendChild(r);
+      var b=document.createElement('button');b.className='ghost';b.textContent='Remove';
+      b.addEventListener('click',function(){items.splice(i,1);save(KEY,items);render()});
+      li.appendChild(s);li.appendChild(b);list.appendChild(li);
+    });
+    empty.hidden=items.length>0;
+  }
+  document.getElementById('nbAdd').addEventListener('click',function(){
+    var w=document.getElementById('nbWrong'),r=document.getElementById('nbRight');
+    if(!w.value.trim()||!r.value.trim())return;
+    items.push({w:w.value.trim(),r:r.value.trim()});save(KEY,items);
+    w.value='';r.value='';w.focus();render();
+  });
+  render();
+
+  var checks=load(CK)||{};
+  var boxes=document.querySelectorAll('.checks input');
+  boxes.forEach(function(b){
+    b.checked=!!checks[b.getAttribute('data-k')];
+    b.addEventListener('change',function(){checks[b.getAttribute('data-k')]=b.checked;save(CK,checks)});
+  });
+  document.getElementById('ckReset').addEventListener('click',function(){
+    checks={};save(CK,checks);boxes.forEach(function(b){b.checked=false});
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var chaps=[].slice.call(document.querySelectorAll('main > .chap'));
+  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  var btn=document.getElementById('modeBtn');
+  var one=localStorage.getItem('grammar-one')!=='0';
+  var cur=localStorage.getItem('grammar-cur')||'how';
+  function show(id,scroll){
+    if(!chaps.some(function(c){return c.dataset.id===id}))id='how';
+    cur=id;localStorage.setItem('grammar-cur',id);
+    chaps.forEach(function(c){c.classList.toggle('show',c.dataset.id===id)});document.body.classList.toggle('notstart',id!=='how');
+    links.forEach(function(a){a.classList.toggle('on',one&&a.getAttribute('href')==='#'+id)});
+    if(scroll&&one)window.scrollTo({top:0});var on=document.querySelector('nav.toc a.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'});
+  }
+  function setMode(v){
+    one=v;localStorage.setItem('grammar-one',v?'1':'0');
+    document.body.classList.toggle('one',v);
+    btn.textContent=v?'Show all chapters':'One chapter at a time';
+    show(cur,false);
+  }
+  btn.addEventListener('click',function(){setMode(!one)});
+  links.forEach(function(a){a.addEventListener('click',function(e){
+    if(!one)return; e.preventDefault(); show(a.getAttribute('href').slice(1),true);
+  })});
+  function step(d){var i=chaps.findIndex(function(c){return c.dataset.id===cur});var n=chaps[i+d];if(n)show(n.dataset.id,true)}
+  document.getElementById('prevCh').addEventListener('click',function(){step(-1)});
+  document.getElementById('nextCh').addEventListener('click',function(){step(1)});
+  if(location.hash){var h=location.hash.slice(1);if(chaps.some(function(c){return c.dataset.id===h}))cur=h}
+  setMode(one);
+})();
+</script>
+<script>
+  window.goatcounter = { path: function(p) { return location.host + p } }
+</script>
+<script data-goatcounter="https://sansad.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
